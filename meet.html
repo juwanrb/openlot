@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A meet on Open Lot</title>
+<meta name="description" content="You're invited to a car meet. Open it in the Open Lot app to see the details.">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta property="og:title" content="A car meet on Open Lot">
+<meta property="og:description" content="Open it in the app to see when it is, where it is, and which cars are coming.">
+<meta property="og:image" content="https://juwanrb.github.io/openlot/icon.png">
+<meta property="og:type" content="website">
+<link rel="icon" href="icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" href="index.html"><svg viewBox="0 0 190 60" aria-hidden="true"><path fill-rule="evenodd" d="M3 46C0 31 3 23 18 21L35 19C50 6 68 1 92 1C114 1 128 9 142 19C162 21 179 24 186 31C190 35 190 41 188 46L168 46A17 17 0 0 0 134 46L57 46A17 17 0 0 0 23 46ZM52 19C62 11 74 8 88 8L88 19ZM95 8C109 8 119 12 129 19L95 19Z"/><circle cx="40" cy="46" r="13"/><circle cx="151" cy="46" r="13"/></svg><span>OPEN <b>LOT</b></span></a><nav><a href="support.html">Help</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<main>
+<div class="hero">
+<img src="logo.png" alt="Open Lot" width="457" height="280">
+<h1>You're invited to a meet.</h1>
+<p>Open it in the Open Lot app to see when it is, where it is, and which cars are coming.</p>
+<p><a class="button" id="open" hidden>Open in Open Lot</a></p>
+<p id="broken" hidden>This link is missing something. Ask the person who sent it to share it again.</p>
+<p class="soon">Don't have the app yet? Open Lot is an iPhone app, coming to the App Store. Install it, sign in, then come back and tap this link again.</p>
+</div>
+</main>
+<footer>Questions? <a href="mailto:openlotapp@gmail.com">openlotapp@gmail.com</a></footer>
+<script>
+// Only a real meet ID gets passed to the app.
+var id = new URLSearchParams(location.search).get("m") || "";
+var isReal = /^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i.test(id);
+if (isReal) document.getElementById("open").href = "parkup://meet/" + id.toLowerCase();
+document.getElementById(isReal ? "open" : "broken").hidden = false;
+</script>
+</body>
+</html>

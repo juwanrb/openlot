@@ -24,4 +24,6 @@ li { margin: 7px 0; }
 .hero img { display: block; max-width: 100%; height: auto; margin-left: -8px; }
 .hero p { font-size: 20px; max-width: 34em; }
 .hero .soon { color: var(--soft); font-size: 17px; }
+.button { display: inline-block; background: #d92525; color: #fff; font-weight: 700; text-decoration: none; padding: 13px 26px; border-radius: 10px; }
+[hidden] { display: none; }
 footer { border-top: 1px solid var(--line); margin-top: 56px; padding-top: 22px; padding-bottom: 44px; color: var(--soft); overflow-wrap: anywhere; }
